@@ -1,0 +1,53 @@
+{
+  "version": "2.0.0-vite",
+  "organization": "Vercel Engineering (pruned for Vite)",
+  "date": "November 2026",
+  "license": "MIT",
+  "abstract": "Performance optimization rules for React 19 in a Vite single-page app. 56 rules across 7 categories, prioritized by impact: eliminating waterfalls, bundle size and code splitting, client-side data fetching, re-renders, rendering, JavaScript hot paths, and advanced patterns. Server Component, server-side, and hydration rules were removed because a Vite SPA has no server render pass.",
+  "upstream": {
+    "repo": "vercel-labs/agent-skills",
+    "path": "skills/react-best-practices",
+    "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+    "upstreamRuleCount": 70,
+    "upstreamSections": 8
+  },
+  "ruleCount": 56,
+  "sections": 7,
+  "removed": [
+    "rules/server-after-nonblocking.md",
+    "rules/server-auth-actions.md",
+    "rules/server-cache-lru.md",
+    "rules/server-cache-react.md",
+    "rules/server-dedup-props.md",
+    "rules/server-hoist-static-io.md",
+    "rules/server-no-shared-module-state.md",
+    "rules/server-parallel-fetching.md",
+    "rules/server-parallel-nested-fetching.md",
+    "rules/server-serialization.md",
+    "rules/rendering-hydration-no-flicker.md",
+    "rules/rendering-hydration-suppress-warning.md",
+    "rules/async-api-routes.md",
+    "rules/async-suspense-boundaries.md",
+    "rules/_sections.md",
+    "rules/_template.md",
+    "AGENTS.md"
+  ],
+  "rewrittenForVite": [
+    "rules/bundle-dynamic-imports.md",
+    "rules/bundle-defer-third-party.md",
+    "rules/bundle-barrel-imports.md",
+    "rules/bundle-analyzable-paths.md",
+    "rules/bundle-conditional.md",
+    "rules/bundle-preload.md",
+    "rules/rendering-script-defer-async.md",
+    "rules/rendering-resource-hints.md",
+    "rules/client-swr-dedup.md"
+  ],
+  "references": [
+    "https://react.dev",
+    "https://vite.dev/guide/features.html",
+    "https://vite.dev/guide/dep-pre-bundling.html",
+    "https://swr.vercel.app",
+    "https://tanstack.com/query/latest"
+  ]
+}

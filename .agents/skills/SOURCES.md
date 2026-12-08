@@ -35,6 +35,18 @@ Pruned and rewritten for a Vite SPA — server, RSC, and hydration rules removed
 bundle rules rewritten around `React.lazy`/`import()`/Vite tooling. See that
 skill's `README.md` and `metadata.json` for the full change list.
 
+## copywriting (coreyhaines31/marketingskills)
+
+- **Repo:** https://github.com/coreyhaines31/marketingskills
+- **Commit:** `2bf95edb4ebd37198ab7fd18b99ba95c2145ec64`
+- **Upstream path:** `skills/copywriting`
+- **Skills:** `copywriting`
+
+## chrome-devtools-plugin (Browser Diagnostics)
+
+- **Source:** Local `chrome-devtools-plugin` skills bundle
+- **Skills:** `a11y-debugging`, `cookie-debugging`, `debug-optimize-lcp`, `memory-leak-debugging`
+
 ## Updating
 
 Re-download the pinned commit, replace the skill directory, then re-apply the local

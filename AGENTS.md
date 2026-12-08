@@ -20,6 +20,21 @@ For **every user request**, check `.agents/skills/` first:
 | **UI complaint** *(berantakan, aneh di HP, kurang rapi)* | `impeccable` | Audit and fix spacing, alignment, contrast, and mobile responsiveness without redesigning unrelated sections. |
 | **Errors / blank screen / build failure** | `systematic-debugging` | Read terminal/compiler logs, trace the root cause, fix the code silently, and run `npm run build` until green. Never dump raw stack traces on the user. |
 
+### Engineering & Quality Pipeline (Sequential Stages)
+
+Apply the stage(s) below in sequence according to task complexity:
+
+1. **Feature Ideation / Design** *(new feature or unclear architecture before coding)*: `brainstorming`
+2. **Multi-Step Implementation Plan** *(complex / multi-file work)*: `writing-plans` (execute via `executing-plans` or `subagent-driven-development`)
+3. **Implementation & Testing** *(building features or bugfixes)*: `test-driven-development`
+4. **Debugging & Browser Diagnostics**:
+   - `systematic-debugging` by default
+   - For browser-specific issues: `a11y-debugging` (accessibility), `cookie-debugging` (auth/cookies/401/403), `debug-optimize-lcp` (LCP/performance), or `memory-leak-debugging` (OOM/memory leaks)
+5. **Quality Gate, Review & Branch Finish**:
+   - `verification-before-completion` before claiming any fix or task passes
+   - `requesting-code-review` / `receiving-code-review` for code reviews
+   - `finishing-a-development-branch` when all tests pass and work is ready to merge/PR
+
 ---
 
 ## 2 — Data Separation (Single Source of Truth)

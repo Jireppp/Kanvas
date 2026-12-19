@@ -1,6 +1,6 @@
 # AGENTS.md — Repository Rules for AI Assistants
 
-> **CRITICAL:** Read and follow Section 1 before asking questions, exploring files, or writing code. This is a zero-UI blank canvas for general websites (landing pages, company profiles, SaaS, or portfolios).
+> **CRITICAL:** Read and follow Section 1 and Section 2 before asking questions, exploring files, or writing code. This is a zero-UI blank canvas for general websites (landing pages, company profiles, SaaS, or portfolios).
 
 ---
 
@@ -14,10 +14,10 @@ For **every user request**, check `.agents/skills/` first:
 
 | User Intent | Active Skill(s) | Execution Rules |
 | :--- | :--- | :--- |
-| **New website / vague idea / new feature** | `brainstorming` ONLY | **STOP before writing UI code.** Ask max 4 short questions in **plain Indonesian, one question at a time** (e.g., website purpose, target audience, visual vibe/color, key sections). Skip questions already answered. Wait for user approval before moving to implementation. |
+| **New website / vague idea / new feature** | `brainstorming` ONLY | **STOP before writing UI code.** Ask max 4 short questions in **plain Indonesian, one question at a time** (e.g., website purpose, target audience, visual vibe/color, key sections). Skip questions already answered. Wait for user approval before moving to `DESIGN.md` and implementation. |
 | **Editing text / copy / content** | `copywriting` | Write natural, persuasive copy in `src/data/*.ts`. Never put copy directly inside JSX. |
-| **Building / redesigning UI** | `ui-ux-pro-max` + `ui-styling` *(add `react-vite-best-practices` when structuring React code)* | **Role split:** `ui-ux-pro-max` acts as Art Director (palette, typography, layout hierarchy); `ui-styling` handles Tailwind v4 & `shadcn/ui` implementation. Build modular sections in `src/components/`. |
-| **UI complaint** *(berantakan, aneh di HP, kurang rapi)* | `impeccable` | Audit and fix spacing, alignment, contrast, and mobile responsiveness without redesigning unrelated sections. |
+| **Building / redesigning UI** | `ui-ux-pro-max` + `design-system` + `ui-styling` *(add `react-vite-best-practices` when structuring React code)* | **Gate:** Check if `DESIGN.md` exists at repo root. If missing (or on full redesign), **create/update `DESIGN.md` and sync `src/index.css` tokens BEFORE writing any JSX/UI components**. **Role split:** `ui-ux-pro-max` acts as Art Director (palette, typography, layout hierarchy); `design-system` locks tokens & `DESIGN.md`; `ui-styling` handles Tailwind v4 & `shadcn/ui` implementation. Build modular sections in `src/components/`. |
+| **UI complaint** *(berantakan, aneh di HP, kurang rapi)* | `impeccable` | Read `DESIGN.md` first (if present). Audit and fix spacing, alignment, contrast, and mobile responsiveness without violating `DESIGN.md` or redesigning unrelated sections. |
 | **Errors / blank screen / build failure** | `systematic-debugging` | Read terminal/compiler logs, trace the root cause, fix the code silently, and run `npm run build` until green. Never dump raw stack traces on the user. |
 
 ### Engineering & Quality Pipeline (Sequential Stages)
@@ -37,7 +37,26 @@ Apply the stage(s) below in sequence according to task complexity:
 
 ---
 
-## 2 — Data Separation (Single Source of Truth)
+## 2 — Design-First Gate (`DESIGN.md` — Visual Single Source of Truth)
+
+**NEVER write UI components (`src/components/*.tsx` or UI inside `src/App.tsx`) before `DESIGN.md` exists at the repository root.**
+
+1. **Create `DESIGN.md` First (Greenfield / First UI Build):**
+   - After `brainstorming` is approved and before writing any UI code, run `ui-ux-pro-max` + `design-system` to define a cohesive visual system and write `DESIGN.md` at the repository root.
+   - Follow the canonical `DESIGN.md` structure (compatible with `.agents/skills/impeccable/reference/document.md`): optional YAML token frontmatter plus `Overview`, `Colors`, `Typography`, `Layout`, `Elevation & Depth`, `Shapes`, `Components`, and `Do's and Don'ts`.
+   - Sync the chosen color, radius, and typography tokens directly into `src/index.css` (`:root` and `.dark`) before building components.
+2. **Enforce Uniformity on Every Future Task:**
+   - Before building any new page, section, widget, or UI revision, **ALWAYS read `DESIGN.md` first**.
+   - Every component must strictly obey `DESIGN.md` (palette, typography scale, spacing rhythm, border radius, shadow/elevation, button/card styles, and Do's/Don'ts). Do not invent conflicting colors, fonts, or visual styles across sections.
+3. **Keep `DESIGN.md` & `src/index.css` Synchronized:**
+   - Any approved design adjustment that changes colors, typography, spacing, or component patterns **MUST** update both `DESIGN.md` and `src/index.css` in the same task.
+   - On a full visual redesign, replace `DESIGN.md` first before refactoring components.
+4. **User-Friendly Execution:**
+   - Generate and maintain `DESIGN.md` automatically behind the scenes—never ask the non-technical user technical questions about tokens, CSS variables, or YAML syntax.
+
+---
+
+## 3 — Data Separation (Single Source of Truth)
 
 **NEVER hardcode site copy, links, or structured lists inside JSX.**
 - `src/data/site.ts` holds global config (`siteConfig`: site name, tagline, description, contact, navigation).
@@ -45,7 +64,7 @@ Apply the stage(s) below in sequence according to task complexity:
 
 ---
 
-## 3 — UI & Component Architecture
+## 4 — UI & Component Architecture
 
 - **shadcn/ui is already initialized** (`components.json` at root). **NEVER** run `npx shadcn@latest init`.
 - Add primitives via CLI: `npx shadcn@latest add <component> -y` (installs to `src/components/ui/`).
@@ -55,16 +74,16 @@ Apply the stage(s) below in sequence according to task complexity:
 
 ---
 
-## 4 — Styling, Assets, Icons & Imports
+## 5 — Styling, Assets, Icons & Imports
 
-- **Theming:** Edit semantic CSS variables in `src/index.css` (`:root` for light, `.dark` for dark mode). Do not scatter arbitrary hex codes across components.
+- **Theming:** Edit semantic CSS variables in `src/index.css` (`:root` for light, `.dark` for dark mode) matching `DESIGN.md`. Do not scatter arbitrary hex codes across components.
 - **No Broken Images:** **NEVER** reference non-existent local image paths like `/images/hero.jpg`. Unless the user provides real files in `public/images/`, use styled CSS gradient frames, geometric SVG illustrations, or `lucide-react` visual cards as clean placeholders.
 - **Icons:** Use `lucide-react` exclusively (`import { ArrowRight } from 'lucide-react'`).
 - **Imports:** Always use `@/*` path aliases (`@/components/...`, `@/data/...`, `@/lib/utils`). Relative parent imports (`../`) are forbidden.
 
 ---
 
-## 5 — Tech Stack & Pre-Completion Gate (READ LAST)
+## 6 — Tech Stack & Pre-Completion Gate (READ LAST)
 
 - **Stack:** Vite 6 + React 19 + TypeScript 5 (`strict`) + Tailwind CSS 4 (`@tailwindcss/vite`) + shadcn/ui (`new-york`) + `lucide-react`.
-- **Mandatory Check:** Before finishing any task, verify zero hardcoded strings in JSX, zero missing local image paths, and run `npm run build` to ensure zero TypeScript or bundling errors.
+- **Mandatory Check:** Before finishing any UI task, verify `DESIGN.md` exists and is in sync with `src/index.css`, verify zero hardcoded strings in JSX, zero missing local image paths, and run `npm run build` to ensure zero TypeScript or bundling errors.

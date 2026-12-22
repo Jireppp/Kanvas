@@ -47,6 +47,13 @@ skill's `README.md` and `metadata.json` for the full change list.
 - **Source:** Local `chrome-devtools-plugin` skills bundle
 - **Skills:** `a11y-debugging`, `cookie-debugging`, `debug-optimize-lcp`, `memory-leak-debugging`
 
+## design-taste-frontend & taste-copywriting (Leonxlnx/taste-skill)
+
+- **Repo:** https://github.com/Leonxlnx/taste-skill
+- **Commit:** `bada7b70eb0c0f0d59ebfeac5c3022d54646b0eb` (v2.6.0)
+- **Upstream path:** `skills/taste-skill`, `skills/taste-copywriting` (compact bundles via `tools/pack.mjs`)
+- **Skills:** `design-taste-frontend`, `taste-copywriting`
+
 ## Updating
 
 Re-download the pinned commit, replace the skill directory, then re-apply the local

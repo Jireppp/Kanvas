@@ -15,8 +15,8 @@ For **every user request**, check `.agents/skills/` first:
 | User Intent | Active Skill(s) | Execution Rules |
 | :--- | :--- | :--- |
 | **New website / vague idea / new feature** | `brainstorming` ONLY | **STOP before writing UI code.** Ask max 4 short questions in **plain Indonesian, one question at a time** (e.g., website purpose, target audience, visual vibe/color, key sections). Skip questions already answered. Wait for user approval before moving to `DESIGN.md` and implementation. |
-| **Editing text / copy / content** | `copywriting` | Write natural, persuasive copy in `src/data/*.ts`. Never put copy directly inside JSX. |
-| **Building / redesigning UI** | `ui-ux-pro-max` + `design-system` + `ui-styling` *(add `react-vite-best-practices` when structuring React code)* | **Gate:** Check if `DESIGN.md` exists at repo root. If missing (or on full redesign), **create/update `DESIGN.md` and sync `src/index.css` tokens BEFORE writing any JSX/UI components**. **Role split:** `ui-ux-pro-max` acts as Art Director (palette, typography, layout hierarchy); `design-system` locks tokens & `DESIGN.md`; `ui-styling` handles Tailwind v4 & `shadcn/ui` implementation. Build modular sections in `src/components/`. |
+| **Editing text / copy / content** | `taste-copywriting` *(default for UI & concise pages)*; `copywriting` *(only for long-form marketing/offer copy)* | Use `taste-copywriting` for UI microcopy, navigation, buttons, forms, errors, and concise pages. Switch to `copywriting` only when long-form persuasive sales/offer copy or full marketing conversion structure is needed. Store all copy in `src/data/*.ts`—never directly inside JSX. |
+| **Building / redesigning UI** | `design-taste-frontend` + `ui-styling` *(add `react-vite-best-practices` only for complex state, data fetching, or performance-heavy UI)* | **Gate:** Check if `DESIGN.md` exists at repo root. If missing (or on full redesign), **create/update `DESIGN.md` and sync `src/index.css` tokens BEFORE writing any JSX/UI components**. **Role split:** `design-taste-frontend` acts as Art Director (visual direction, layout, typography, palette, anti-AI-slop rules, and browser check); `ui-styling` handles React TSX + Tailwind v4 & `shadcn/ui` implementation (always convert any static HTML/CSS guidance into modular TSX components in `src/components/`). |
 | **UI complaint** *(berantakan, aneh di HP, kurang rapi)* | `impeccable` | Read `DESIGN.md` first (if present). Audit and fix spacing, alignment, contrast, and mobile responsiveness without violating `DESIGN.md` or redesigning unrelated sections. |
 | **Errors / blank screen / build failure** | `systematic-debugging` | Read terminal/compiler logs, trace the root cause, fix the code silently, and run `npm run build` until green. Never dump raw stack traces on the user. |
 
@@ -42,7 +42,7 @@ Apply the stage(s) below in sequence according to task complexity:
 **NEVER write UI components (`src/components/*.tsx` or UI inside `src/App.tsx`) before `DESIGN.md` exists at the repository root.**
 
 1. **Create `DESIGN.md` First (Greenfield / First UI Build):**
-   - After `brainstorming` is approved and before writing any UI code, run `ui-ux-pro-max` + `design-system` to define a cohesive visual system and write `DESIGN.md` at the repository root.
+   - After `brainstorming` is approved and before writing any UI code, use `design-taste-frontend` to define a cohesive visual direction and write `DESIGN.md` at the repository root.
    - Follow the canonical `DESIGN.md` structure (compatible with `.agents/skills/impeccable/reference/document.md`): optional YAML token frontmatter plus `Overview`, `Colors`, `Typography`, `Layout`, `Elevation & Depth`, `Shapes`, `Components`, and `Do's and Don'ts`.
    - Sync the chosen color, radius, and typography tokens directly into `src/index.css` (`:root` and `.dark`) before building components.
 2. **Enforce Uniformity on Every Future Task:**
